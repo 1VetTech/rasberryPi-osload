@@ -1,0 +1,30 @@
+# Raspberry Pi setup workflow
+name: CI
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Raspberry Pi Setup Summary
+        run: |
+          echo Identified flashing boot screen as a boot loop or power issue
+          echo Confirmed exFAT and NTFS are not valid boot formats for Raspberry Pi
+          echo Reflashed SD card using Raspberry Pi Imager with FAT32 boot and ext4 root filesystem
+          echo Enabled SSH and set username password and hostname for headless access
+          echo Powered Raspberry Pi using wall USB-C adapter to prevent undervoltage
+          echo Connected Raspberry Pi via Ethernet for reliable network access
+          echo Verified Windows only showing BOOT partition is expected behavior
+          echo Next step is installing touchscreen and touch input drivers
+
+          echo Add other actions to build,
+          echo test, and deploy your project.
